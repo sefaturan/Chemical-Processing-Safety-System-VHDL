@@ -1,22 +1,29 @@
 # Chemical Safety Control Circuit (VHDL)
 
-Bu proje, bir kimyasal işlem ünitesi için tasarlanmış güvenlik kontrol devresinin VHDL implementasyonudur. Devre, sıcaklık, basınç ve sıvı seviyesi sensörlerinden gelen verileri işleyerek Alarm ve Vana (Valve) çıkışlarını kontrol eder.
+This project features a VHDL implementation of a safety control circuit designed for a chemical processing unit. The system processes data from temperature, pressure, and liquid level sensors to control **Alarm** and **Valve** outputs.
 
-## 📌 Proje Özeti
-Sistem 4 giriş ve 2 çıkıştan oluşmaktadır:
-- **Girişler:** Sıcaklık (T), Basınç (P), Sıvı Seviyesi (L) ve Manuel Kontrol (M).
-- **Çıkışlar:** Alarm (A) ve Vana (V).
+## 📌 Project Overview
+The system consists of 4 inputs and 2 outputs:
+- **Inputs:** - Temperature (T)
+  - Pressure (P)
+  - Liquid Level (L)
+  - Manual Control (M)
+- **Outputs:** - Alarm (A)
+  - Valve (V)
 
-## 🛠 Tasarım Yöntemleri
-Proje iki farklı VHDL modelleme tekniği kullanılarak gerçekleştirilmiştir:
-1. **Dataflow Modeling:** Boolean denklemleri (SOP) doğrudan kullanılarak tasarlandı.
-2. **Structural Modeling:** Temel mantık kapıları (AND, OR, NOT) oluşturulup birbirine bağlanarak tasarlandı.
+## 🛠 Design Methodologies
+The project is implemented using two different VHDL modeling techniques:
+1. **Dataflow Modeling:** Designed by directly utilizing Boolean equations (Sum of Products - SOP).
+2. **Structural Modeling:** Designed by defining and interconnecting basic logic gates (AND, OR, NOT) as components.
 
-## 📂 Dosya İçeriği
-- `ChemicalSafety_Dataflow.vhd`: Veri akışı (Dataflow) modeli.
-- `ChemicalSafety_Structural.vhd`: Yapısal (Structural) model.
-- `ChemicalSafety_Dataflow_tb.vhd`: Tasarımı doğrulamak için hazırlanan Testbench dosyası.
-- `Gates/`: Temel kapı tasarımları (inv_gate, and2_gate, or2_gate).
+## 📂 Repository Content
+* `ChemicalSafety_Dataflow.vhd`: Dataflow modeling source code.
+* `ChemicalSafety_Structural.vhd`: Structural modeling source code.
+* `ChemicalSafety_Dataflow_tb.vhd`: Testbench file prepared for design verification.
+* `Gates/`: Directory containing basic logic gate designs (`inv_gate`, `and2_gate`, `or2_gate`).
 
-## 🚀 Simülasyon
-Tasarım, doğruluk tablosundaki tüm durumlar (0000 - 1111) için test edilmiş ve Manuel Override (M) durumunun önceliği doğrulanmıştır.
+## 🚀 Simulation & Verification
+The design has been tested for all possible states in the truth table (0000 - 1111). The priority of the **Manual Override (M)** condition has been successfully verified through simulations.
+
+---
+*Developed as part of Digital Logic Design studies.*
